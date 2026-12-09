@@ -1,0 +1,12 @@
+<section class="flex flex-col gap-3 items-center justify-end h-dvh w-full px-4">
+  @if (chatHistory()?.messages?.length) {
+    <app-chat-talk-flow
+      class="w-full max-w-2xl"
+      [chatHistory]="chatHistory()"
+      [isLoading]="isLoading()"
+    ></app-chat-talk-flow>
+  } @else {
+    <app-presentation></app-presentation>
+  }
+  <app-chat-input (emitQuery)="handleQuery($event)" [isLoading]="isLoading()" class="w-full max-w-2xl"></app-chat-input>
+</section>

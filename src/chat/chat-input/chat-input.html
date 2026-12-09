@@ -1,0 +1,15 @@
+<div class="flex flex-col gap-4">
+    <div class="flex flex-col justify-center">
+        <mat-form-field appearance="outline" class="w-full">
+            <input matInput [formField]="query" placeholder="Ask anything about the car you want" (keydown.enter)="submit()">
+            <button mat-icon-button matSuffix (click)="submit()" [disabled]="isLoading()">
+                <mat-icon>send</mat-icon>
+            </button>
+        </mat-form-field>
+        @if (query().invalid() && query().touched()) {
+        <p class="text-rose-400 text-xs">
+            {{ query().errors()[0]?.message }}
+        </p>
+        }
+    </div>
+</div>

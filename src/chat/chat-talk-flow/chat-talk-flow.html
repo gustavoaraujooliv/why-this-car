@@ -1,0 +1,55 @@
+<div class="w-full p-2">
+  <ul class="flex flex-col gap-4 w-full">
+    @for (msg of chatHistory().messages; track $index) {
+      @if (msg.sentBy === eSentBy.USER) {
+        <li
+          class="py-2 px-4 border rounded-sm w-[60%] self-end bg-[#1E293B] border-[#00D2FF]/35 text-white"
+        >
+          <span class="text-slate-300 font-semibold">Você ({{ msg.dateTime | date: 'dd/MM/yyyy' }}): </span>
+          <span>{{ msg.content }}</span>
+        </li>
+      } @else {
+        <li class="py-2 px-4 border rounded-sm w-fit bg-[#131C2E] border-[#1E293B] text-slate-100">
+          <span class="font-semibold text-[#00D2FF]"
+            >WhyIA ({{ msg.dateTime | date: 'dd/MM/yyyy' }}):
+          </span>
+          <span>{{ msg.content.suggestion }}</span>
+          @if (msg.content.cars.length > 0) {
+            <div class="mt-3 flex gap-3 overflow-x-auto">
+              @for (car of msg.content.cars; track car.id) {
+                <article class="min-w-52 flex-1 rounded-sm border border-[#00D2FF]/30 bg-[#0B1220] p-3">
+                  <h3 class="text-[#00D2FF] font-semibold">{{ car.model }}</h3>
+                  <p class="text-xs text-slate-400">{{ car.year }}</p>
+                  <p class="mt-2 text-sm">{{ car.avgPrice | currency: 'BRL' : 'symbol' : '1.0-0' }}</p>
+                  <dl class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-300">
+                    <div>
+                      <dt class="text-slate-500">0-100</dt>
+                      <dd>{{ car.toHundred }}s</dd>
+                    </div>
+                    <div>
+                      <dt class="text-slate-500">Máxima</dt>
+                      <dd>{{ car.topSpeed }} km/h</dd>
+                    </div>
+                    <div>
+                      <dt class="text-slate-500">Câmbio</dt>
+                      <dd>{{ car.transmission }}</dd>
+                    </div>
+                    <div>
+                      <dt class="text-slate-500">Combustível</dt>
+                      <dd>{{ car.fuelType }}</dd>
+                    </div>
+                  </dl>
+                </article>
+              }
+            </div>
+          }
+        </li>
+      }
+    }
+    @if (isLoading()) {
+      <li class="py-2 px-4 border rounded-sm w-[60%] bg-[#131C2E] border-[#1E293B] text-slate-100">
+        <span>Searching...</span>
+      </li>
+    }
+  </ul>
+</div>
